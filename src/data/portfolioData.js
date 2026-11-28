@@ -54,7 +54,7 @@ export const portfolio = {
       description: 'A MERN stack doctor appointment web application featuring doctor listings, appointment booking and authentication.',
       stack: ['React', 'Node.js', 'MongoDB', 'Express'],
       github: 'https://github.com/shubham1087/Prescripto',
-      live: 'https://restify-jm55.vercel.app',
+      live: '',
       status: 'Completed',
       accent: 'green',
     },

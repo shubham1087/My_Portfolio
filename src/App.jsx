@@ -45,7 +45,7 @@ function Navbar() {
           {links.map((link) => (
             <a key={link} href={`#${link.toLowerCase()}`} onClick={() => setOpen(false)}>{link}</a>
           ))}
-          <a className="nav-resume" href={portfolio.resume} download onClick={() => setOpen(false)}>
+          <a className="nav-resume" href={portfolio.resume} download="Shubham-Kumar-Resume.pdf" onClick={() => setOpen(false)}>
             <Download size={16} /> Resume
           </a>
         </div>
@@ -65,23 +65,6 @@ function TypingRoles() {
 
 function Hero() {
   const [photoError, setPhotoError] = useState(false)
-  const [resumeStatus, setResumeStatus] = useState('')
-
-  const downloadResume = async (event) => {
-    event.preventDefault()
-    try {
-      const response = await fetch(portfolio.resume, { method: 'HEAD' })
-      if (!response.ok) throw new Error('Resume not found')
-      const link = document.createElement('a')
-      link.href = portfolio.resume
-      link.download = 'Shubham-Kumar-Resume.pdf'
-      document.body.appendChild(link)
-      link.click()
-      link.remove()
-    } catch {
-      setResumeStatus('Resume PDF is not available yet.')
-    }
-  }
 
   return (
     <section className="hero section" id="home">
@@ -97,10 +80,9 @@ function Hero() {
           </p>
           <div className="hero-actions">
             <a className="button primary" href="#projects">View Projects <ArrowDown size={18} /></a>
-            <a className="button secondary" href={portfolio.resume} onClick={downloadResume}><Download size={18} /> Download Resume</a>
+            <a className="button secondary" href={portfolio.resume} download="Shubham-Kumar-Resume.pdf"><Download size={18} /> Download Resume</a>
             <a className="text-button" href="#contact">Contact Me</a>
           </div>
-          {resumeStatus && <p className="resume-status" role="status">{resumeStatus}</p>}
           <div className="social-row" aria-label="Social profiles">
             <SocialLink href={portfolio.social.github} label="GitHub" icon={GitFork} />
             <SocialLink href={portfolio.social.linkedin} label="LinkedIn" icon={Users} />
@@ -216,17 +198,13 @@ function Projects() {
                 </div>
                 <h3>{project.name}</h3>
                 <p className="project-description">{project.description}</p>
-                <div className="tech-list">{project.stack.map((tech) => <span key={tech}>{tech}</span>)}</div>
+                <div className="tech-list">{project.stack.map((tech) => <span key={tech}>{tech}</span>)}                </div>
                 <div className="project-actions">
-                  {project.github ? (
+                  {project.github && (
                     <a className="button small secondary" href={project.github} target="_blank" rel="noopener noreferrer"><GitFork size={16} /> GitHub</a>
-                  ) : (
-                    <button className="button small secondary disabled" type="button" disabled title="Repository link coming soon"><GitFork size={16} /> Repository soon</button>
                   )}
-                  {project.live ? (
+                  {project.live && (
                     <a className="button small primary" href={project.live} target="_blank" rel="noopener noreferrer">Live Demo <ExternalLink size={15} /></a>
-                  ) : (
-                    <button className="button small primary disabled" type="button" disabled><ExternalLink size={15} /> Demo soon</button>
                   )}
                 </div>
               </div>

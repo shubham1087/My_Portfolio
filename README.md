@@ -125,3 +125,9 @@ vite.config.js
 4. Use `npm run build` as the build command.
 5. Use `dist` as the output directory.
 6. Deploy the project.
+
+## Deployment to Netlify
+
+The included `netlify.toml` sets the build command to `npm run build` and the publish directory to `dist`.
+Connect the repository to Netlify and deploy with those settings. Keep `public/images/profile.jpg`
+and `public/resume.pdf` in the repository so Vite copies them into the deployed site.
